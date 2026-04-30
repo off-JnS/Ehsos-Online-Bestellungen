@@ -1,0 +1,146 @@
+[
+  {
+    "id": "cat-1",
+    "name": "🍔 Burger (Halal)",
+    "sort_order": 1,
+    "items": [
+      { "id": "burger-hamburger", "category_id": "cat-1", "name": "Hamburger", "description": "Beef 150g, karamellisierte Zwiebeln, frische Tomaten und Gewürzgurken", "price": 8.0, "is_available": true, "allergens": ["a","d","g","l","m"] },
+      { "id": "burger-cheese", "category_id": "cat-1", "name": "Cheese Burger", "description": "Beef 150g, Cheddar, karamellisierte Zwiebeln, frische Tomaten und Gewürzgurken", "price": 9.0, "is_available": true, "allergens": ["a","d","g","l","m"] },
+      { "id": "burger-double-cheese", "category_id": "cat-1", "name": "Double Cheese Burger", "description": "2x Beef 150g, Cheddar, karamellisierte Zwiebeln, frische Tomaten und Gewürzgurken", "price": 11.0, "is_available": true, "allergens": ["a","d","g","l","m"] },
+      { "id": "burger-champignon", "category_id": "cat-1", "name": "Champignon Burger", "description": "Beef 150g, Cheddar, Champignons und karamellisierte Zwiebeln", "price": 10.0, "is_available": true, "allergens": ["a","d","g","l","m"] },
+      { "id": "burger-bbq-bacon", "category_id": "cat-1", "name": "BBQ Bacon Burger", "description": "Beef 150g, Cheddar, Rinder-Bacon, karamellisierte Zwiebeln und frische Tomaten", "price": 11.0, "is_available": true, "allergens": ["1","3","a","d","g","l","m"] },
+      { "id": "burger-bacon-egg", "category_id": "cat-1", "name": "Bacon Egg Burger", "description": "Beef 150g, Rinder-Bacon, Ei, Cheddar, karamellisierte Zwiebeln und Tomaten", "price": 10.0, "is_available": true, "allergens": ["1","3","a","d","g","l","m"] },
+      { "id": "burger-blue-cheese-bacon", "category_id": "cat-1", "name": "Blue-Cheese Bacon", "description": "Beef 150g, französischer Blauschimmelkäse, Rinder-Bacon, karamellisierte Zwiebeln und frische Tomaten", "price": 11.0, "is_available": true, "allergens": ["1","3","a","d","g","l","m"] },
+      { "id": "burger-chili-cheese", "category_id": "cat-1", "name": "Chili Cheese Burger", "description": "Beef 150g, Cheddar, Jalapeños, karamellisierte Zwiebeln und frische Tomaten", "price": 10.0, "is_available": true, "allergens": ["a","d","g","l","m"] },
+      { "id": "burger-crispy-chicken", "category_id": "cat-1", "name": "Crispy Chicken Burger", "description": "Crispy Chicken 130g, Cheddar, Jalapeños, karamellisierte Zwiebeln, frische Tomaten", "price": 10.0, "is_available": true, "allergens": ["a","d","g","l","m"] },
+      { "id": "burger-chicken-lemon", "category_id": "cat-1", "name": "Chicken Lemon Burger", "description": "150g mariniertes Hähnchenbrustfilet, Cheddar, karamellisierte Zwiebeln, frische Tomaten und Gewürzgurken", "price": 10.0, "is_available": true, "allergens": ["a","d","g","l","m"] },
+      { "id": "burger-ehsos", "category_id": "cat-1", "name": "Ehso's Burger", "description": "Beef 150g, Cheddar, Sucuk, Schafskäse, karamellisierte Zwiebeln, frische Tomaten und Gewürzgurken", "price": 12.0, "is_available": true, "allergens": ["1","2","3","a","d","g","l","m"] }
+    ]
+  },
+
+  {
+    "id": "cat-2",
+    "name": "🥪 Croque",
+    "sort_order": 2,
+    "items": [
+      { "id": "croque-pute", "category_id": "cat-2", "name": "Pute (Mini/Normal/Maxi)", "description": "Putenbrust, Tomaten und Edamer — Preise: Mini €8.00 / Normal €11.50 / Maxi €16.00", "price": 11.5, "is_available": true, "allergens": ["1","3","a","g"] },
+      { "id": "croque-salami", "category_id": "cat-2", "name": "Salami (Mini/Normal/Maxi)", "description": "Rindersalami, Gewürzgurken und Edamer — Preise: Mini €8.00 / Normal €11.50 / Maxi €16.00", "price": 11.5, "is_available": true, "allergens": ["1","2","3","a","g"] },
+      { "id": "croque-pute-ananas", "category_id": "cat-2", "name": "Pute Ananas (Mini/Normal/Maxi)", "description": "Putenbrust, Ananas und Edamer — Preise: Mini €8.00 / Normal €11.50 / Maxi €16.00", "price": 11.5, "is_available": true, "allergens": ["1","3","a","g"] },
+      { "id": "croque-pute-bacon", "category_id": "cat-2", "name": "Pute Bacon (Mini/Normal/Maxi)", "description": "Putenbrust, Tomaten, Rinder-Bacon und Edamer — Preise: Mini €8.00 / Normal €11.50 / Maxi €16.00", "price": 11.5, "is_available": true, "allergens": ["1","3","a","g"] },
+      { "id": "croque-spicy-chicken", "category_id": "cat-2", "name": "Spicy Chicken (Mini/Normal/Maxi)", "description": "Spicy Chicken, Tomaten, rote Zwiebeln und Edamer — Preise: Mini €8.00 / Normal €11.50 / Maxi €16.00", "price": 11.5, "is_available": true, "allergens": ["a","g"] },
+      { "id": "croque-crispy-chicken", "category_id": "cat-2", "name": "Crispy Chicken (Mini/Normal/Maxi)", "description": "Crispy Chicken, Tomaten, Jalapenos und Cheddar — Preise: Mini €8.00 / Normal €11.50 / Maxi €16.00", "price": 11.5, "is_available": true, "allergens": ["a","g"] },
+      { "id": "croque-sucuk", "category_id": "cat-2", "name": "Sucuk (Mini/Normal/Maxi)", "description": "Knoblauchwurst, Tomaten und Edamer — Preise: Mini €8.00 / Normal €11.50 / Maxi €16.00", "price": 11.5, "is_available": true, "allergens": ["1","2","3","a","g"] },
+      { "id": "croque-sucuk-egg", "category_id": "cat-2", "name": "Sucuk Egg (Mini/Normal/Maxi)", "description": "Knoblauchwurst, gekochtes Ei, Tomaten und Edamer — Preise: Mini €8.00 / Normal €11.50 / Maxi €16.00", "price": 11.5, "is_available": true, "allergens": ["1","2","3","a","g"] },
+      { "id": "croque-chicken-bacon", "category_id": "cat-2", "name": "Chicken Bacon (Mini/Normal/Maxi)", "description": "Hähnchenbrust, Rinder-Bacon, Tomaten, karamellisierte Zwiebeln und Edamer — Preise: Mini €8.00 / Normal €11.50 / Maxi €16.00", "price": 11.5, "is_available": true, "allergens": ["1","3","a","g"] },
+      { "id": "croque-chicken-bacon-egg", "category_id": "cat-2", "name": "Chicken Bacon Egg (Mini/Normal/Maxi)", "description": "Hähnchenbrust, gekochtes Ei, Rinder-Bacon, Tomaten, karamellisierte Zwiebeln und Edamer — Preise: Mini €8.00 / Normal €11.50 / Maxi €16.00", "price": 11.5, "is_available": true, "allergens": ["1","3","a","g"] },
+      { "id": "croque-burger", "category_id": "cat-2", "name": "Croque Burger (Mini/Normal/Maxi)", "description": "Burgerfleisch, Tomaten, karamellisierte Zwiebeln und Cheddar — Preise: Mini €8.00 / Normal €11.50 / Maxi €16.00", "price": 11.5, "is_available": true, "allergens": ["a","g"] },
+      { "id": "croque-thunfisch", "category_id": "cat-2", "name": "Thunfisch (Mini/Normal/Maxi)", "description": "Thunfisch, Tomaten und Edamer — Preise: Mini €8.00 / Normal €11.50 / Maxi €16.00", "price": 11.5, "is_available": true, "allergens": ["a","c","g"] },
+      { "id": "croque-hotdog", "category_id": "cat-2", "name": "Hot Dog (Mini/Normal/Maxi)", "description": "Hot Dog Wurst, dänische Gurken, Röstzwiebeln, Ketchup und Edamer — Preise: Mini €8.00 / Normal €11.50 / Maxi €16.00", "price": 11.5, "is_available": true, "allergens": ["1","3","a","g","l"] },
+      { "id": "croque-frikadelle", "category_id": "cat-2", "name": "Frikadelle (Mini/Normal/Maxi)", "description": "Frikadelle, Tomaten, Ketchup und Edamer — Preise: Mini €8.00 / Normal €11.50 / Maxi €16.00", "price": 11.5, "is_available": true, "allergens": ["a","g","l"] },
+      { "id": "croque-schinken", "category_id": "cat-2", "name": "Schinken (Mini/Normal/Maxi)", "description": "Schinken, Tomaten und Edamer — Preise: Mini €8.00 / Normal €11.50 / Maxi €16.00", "price": 11.5, "is_available": true, "allergens": ["a","g","l"] },
+      { "id": "croque-hawaii", "category_id": "cat-2", "name": "Hawaii (Mini/Normal/Maxi)", "description": "Schinken, Ananas und Edamer — Preise: Mini €8.00 / Normal €11.50 / Maxi €16.00", "price": 11.5, "is_available": true, "allergens": ["1","3","a","g"] },
+      { "id": "croque-taco-beef", "category_id": "cat-2", "name": "Taco Beef (Mini/Normal/Maxi)", "description": "Rinderhack, Tomaten, Ketchup, Rotezwiebeln und Edamer — Preise: Mini €8.00 / Normal €11.50 / Maxi €16.00", "price": 11.5, "is_available": true, "allergens": ["a","g"] },
+      { "id": "croque-schafskaese", "category_id": "cat-2", "name": "Schafskäse (Mini/Normal/Maxi)", "description": "Schafskäse, Gurken und Tomaten — Preise: Mini €8.00 / Normal €11.50 / Maxi €16.00", "price": 11.5, "is_available": true, "allergens": ["a","g"] },
+      { "id": "croque-mozzarella", "category_id": "cat-2", "name": "Mozzarella (Mini/Normal/Maxi)", "description": "Tomaten und Mozzarella — Preise: Mini €8.00 / Normal €11.50 / Maxi €16.00", "price": 11.5, "is_available": true, "allergens": ["a","g"] }
+    ]
+  },
+
+  {
+    "id": "cat-3",
+    "name": "🌯 Wraps",
+    "sort_order": 3,
+    "items": [
+      { "id": "wrap-crispy-chicken", "category_id": "cat-3", "name": "Crispy Chicken", "description": "Crispy Chicken, Jalapeños und Chesterkäse", "price": 8.5, "is_available": true, "allergens": ["a","g"] },
+      { "id": "wrap-chicken-bacon", "category_id": "cat-3", "name": "Chicken Bacon", "description": "Hähnchenbrustfilet, Rinder-Bacon, Tomaten, karamellisierte Zwiebeln", "price": 8.5, "is_available": true, "allergens": ["1","3","a","g"] },
+      { "id": "wrap-taco-beef", "category_id": "cat-3", "name": "Taco Beef", "description": "Taco Beef, Jalapeños, Chesterkäse, karamellisierte Zwiebeln, Tomaten", "price": 8.5, "is_available": true, "allergens": ["a","g"] },
+      { "id": "wrap-thunfisch-kapern", "category_id": "cat-3", "name": "Thunfisch Kapern", "description": "Thunfisch, Kapern und rote Zwiebeln", "price": 8.5, "is_available": true, "allergens": ["a","c","g"] },
+      { "id": "wrap-bacon-ei", "category_id": "cat-3", "name": "Bacon Ei", "description": "Rinder-Bacon, Ei, Tomaten und karamellisierte Zwiebeln", "price": 8.5, "is_available": true, "allergens": ["1","3","a","d","g"] },
+      { "id": "wrap-chicken-egg", "category_id": "cat-3", "name": "Chicken Egg", "description": "Hähnchenbrustfilet, Ei, Tomaten", "price": 8.5, "is_available": true, "allergens": ["a","g"] },
+      { "id": "wrap-spicy-chicken", "category_id": "cat-3", "name": "Spicy Chicken", "description": "Hähnchenbrustfilet, Jalapeños, Tomaten, karamellisierte Zwiebeln", "price": 8.5, "is_available": true, "allergens": ["a","g"] },
+      { "id": "wrap-burger", "category_id": "cat-3", "name": "Burger", "description": "Burgerfleisch, Tomaten, karamellisierte Zwiebeln und Edamer", "price": 8.5, "is_available": true, "allergens": ["a","g"] },
+      { "id": "wrap-schafskaese", "category_id": "cat-3", "name": "Schafskäse", "description": "Schafskäse, Oliven, Tomaten, karamellisierte Zwiebeln", "price": 8.5, "is_available": true, "allergens": ["9","13","a","g"] }
+    ]
+  },
+
+  {
+    "id": "cat-4",
+    "name": "🍟 Finger Food",
+    "sort_order": 4,
+    "items": [
+      { "id": "ff-chicken-wings", "category_id": "cat-4", "name": "Chicken Wings (6 Stück)", "description": "", "price": 6.5, "is_available": true, "allergens": ["a"] },
+      { "id": "ff-chicken-nuggets", "category_id": "cat-4", "name": "Chicken Nuggets (6 Stück)", "description": "", "price": 6.5, "is_available": true, "allergens": ["a","g"] },
+      { "id": "ff-chili-cheese-nuggets", "category_id": "cat-4", "name": "Chili Cheese Nuggets (6 Stück)", "description": "", "price": 5.5, "is_available": true, "allergens": ["a","g"] },
+      { "id": "ff-potato-pops", "category_id": "cat-4", "name": "Potato Pops mit Taco Beef & Cheese", "description": "", "price": 7.5, "is_available": true, "allergens": ["a","g"] },
+      { "id": "ff-mozzarella-sticks", "category_id": "cat-4", "name": "Mozzarella Sticks (6 Stück)", "description": "", "price": 5.5, "is_available": true, "allergens": ["a","g"] },
+      { "id": "ff-knoblauchbrot", "category_id": "cat-4", "name": "Knoblauchbrot mit Sour Creme", "description": "", "price": 4.5, "is_available": true, "allergens": ["a","d","g","l"] },
+      { "id": "ff-pommes", "category_id": "cat-4", "name": "Pommes", "description": "", "price": 3.0, "is_available": true }
+    ]
+  },
+
+  {
+    "id": "cat-5",
+    "name": "🧂 Saucen & Extras",
+    "sort_order": 5,
+    "items": [
+      { "id": "sauce-knoblauch", "category_id": "cat-5", "name": "Knoblauch", "description": "Knoblauchsauce", "price": 1.5, "is_available": true, "allergens": ["3","d","l"] },
+      { "id": "sauce-kraeuter", "category_id": "cat-5", "name": "Kräuter", "description": "Kräutersauce", "price": 1.5, "is_available": true, "allergens": ["1","3","d","l"] },
+      { "id": "sauce-chili", "category_id": "cat-5", "name": "Chili", "description": "Chilisauce", "price": 1.5, "is_available": true, "allergens": ["2","3","d","l"] },
+      { "id": "sauce-daenische", "category_id": "cat-5", "name": "Dänische", "description": "Dänische Sauce", "price": 1.5, "is_available": true, "allergens": ["1","3","d","l"] },
+      { "id": "sauce-burgersauce", "category_id": "cat-5", "name": "Burgersauce", "description": "Burgersauce", "price": 1.5, "is_available": true, "allergens": ["2","a","d","l"] },
+      { "id": "sauce-curry", "category_id": "cat-5", "name": "Curry", "description": "Currysauce", "price": 1.5, "is_available": true, "allergens": ["2","3","d","l"] },
+      { "id": "sauce-ehsos-special", "category_id": "cat-5", "name": "Ehso's Speciale Spisy-sauce", "description": "Hausbesondere scharfe Sauce", "price": 1.5, "is_available": true, "allergens": ["2","3","d","l"] },
+      { "id": "sauce-bbq", "category_id": "cat-5", "name": "BBQ", "description": "BBQ Sauce", "price": 1.5, "is_available": true },
+      { "id": "sauce-trueffelmayo", "category_id": "cat-5", "name": "Trüffelmayo", "description": "Trüffelmayo", "price": 1.5, "is_available": true },
+      { "id": "sauce-sour-creme", "category_id": "cat-5", "name": "Sour Creme", "description": "Sour Creme", "price": 1.5, "is_available": true, "allergens": ["d","g","l"] },
+      { "id": "sauce-cheddar", "category_id": "cat-5", "name": "Cheddar Cheese", "description": "Cheddar Cheese Sauce", "price": 1.5, "is_available": true, "allergens": ["g","l"] },
+      { "id": "sauce-ketchup", "category_id": "cat-5", "name": "Ketchup", "description": "Ketchup", "price": 0.0, "is_available": true },
+      { "id": "sauce-mayo", "category_id": "cat-5", "name": "Mayo", "description": "Mayonnaise", "price": 0.0, "is_available": true, "allergens": ["d","g"] }
+    ]
+  },
+
+  {
+    "id": "cat-6",
+    "name": "🥞 Crêpes",
+    "sort_order": 6,
+    "items": [
+      { "id": "crepe-plain", "category_id": "cat-6", "name": "Crepe ohne alles", "description": "", "price": 4.9, "is_available": true, "allergens": ["a","d","g"] },
+      { "id": "crepe-zimt-zucker", "category_id": "cat-6", "name": "Zimt und Zucker", "description": "", "price": 5.5, "is_available": true, "allergens": ["a","d","g"] },
+      { "id": "crepe-apfelmus", "category_id": "cat-6", "name": "Apfelmus", "description": "", "price": 5.5, "is_available": true, "allergens": ["a","d","g"] },
+      { "id": "crepe-nutella", "category_id": "cat-6", "name": "Nutella", "description": "", "price": 6.2, "is_available": true, "allergens": ["a","d","e","g","h"] },
+      { "id": "crepe-nutella-cinnamon", "category_id": "cat-6", "name": "Crepe Nutella, Zimt, Zucker", "description": "", "price": 6.2, "is_available": true, "allergens": ["a","d","e","g","h"] },
+      { "id": "crepe-nutella-banana", "category_id": "cat-6", "name": "Crepe Nutella, Banana", "description": "", "price": 6.2, "is_available": true, "allergens": ["a","d","e","g","h"] },
+      { "id": "crepe-kinder-schokolade", "category_id": "cat-6", "name": "Crepe Kinder Schokolade", "description": "", "price": 6.2, "is_available": true, "allergens": ["a","d","e","g"] }
+    ]
+  },
+
+  {
+    "id": "cat-7",
+    "name": "📦 Family Box",
+    "sort_order": 7,
+    "items": [
+      { "id": "box-1", "category_id": "cat-7", "name": "Box 1", "description": "4x Burger nach Wahl (Classic, Cheese, Chili Cheese, Crispy Chicken) + 6er Nuggets + 2 Pommes + 6 Mozzarella Sticks + 1 Liter Softdrink nach Wahl", "price": 50.0, "is_available": true },
+      { "id": "box-2", "category_id": "cat-7", "name": "Box 2", "description": "2x Burger nach Wahl (Classic, Cheese, Chili Cheese, Crispy Chicken) + 6er Wings + 2 Pommes + 1 Liter Softdrink nach Wahl", "price": 35.0, "is_available": true },
+      { "id": "box-3", "category_id": "cat-7", "name": "Box 3", "description": "2x Burger nach Wahl + 2x Croque mini + 2x Wraps + 2 Crepes + 1 Liter Softdrink nach Wahl", "price": 58.0, "is_available": true }
+    ]
+  },
+
+  {
+    "id": "cat-8",
+    "name": "🥤 Getränke",
+    "sort_order": 8,
+    "items": [
+      { "id": "drink-cola-0.33", "category_id": "cat-8", "name": "Cola (0,33l)", "description": "", "price": 3.5, "is_available": true, "allergens": ["2","11"] },
+      { "id": "drink-cola-1.0", "category_id": "cat-8", "name": "Cola (1,0l)", "description": "", "price": 4.0, "is_available": true, "allergens": ["2","11"] },
+      { "id": "drink-cola-zero-0.33", "category_id": "cat-8", "name": "Cola Zero (0,33l)", "description": "", "price": 3.5, "is_available": true, "allergens": ["2","4","11"] },
+      { "id": "drink-cola-zero-1.0", "category_id": "cat-8", "name": "Cola Zero (1,0l)", "description": "", "price": 4.0, "is_available": true, "allergens": ["2","4","11"] },
+      { "id": "drink-fanta-0.33", "category_id": "cat-8", "name": "Fanta (0,33l)", "description": "", "price": 3.5, "is_available": true, "allergens": ["2","3"] },
+      { "id": "drink-fanta-1.0", "category_id": "cat-8", "name": "Fanta (1,0l)", "description": "", "price": 4.0, "is_available": true, "allergens": ["2","3"] },
+      { "id": "drink-mezzo-0.33", "category_id": "cat-8", "name": "Mezzo Mix (0,33l)", "description": "", "price": 3.5, "is_available": true, "allergens": ["2","3","11"] },
+      { "id": "drink-mezzo-1.0", "category_id": "cat-8", "name": "Mezzo Mix (1,0l)", "description": "", "price": 4.0, "is_available": true, "allergens": ["2","3","11"] },
+      { "id": "drink-redbull-0.25", "category_id": "cat-8", "name": "Red Bull (0,25l)", "description": "", "price": 3.5, "is_available": true, "allergens": ["2","11"] },
+      { "id": "drink-sprite-0.33", "category_id": "cat-8", "name": "Sprite (0,33l)", "description": "", "price": 3.5, "is_available": true },
+      { "id": "drink-sprite-1.0", "category_id": "cat-8", "name": "Sprite (1,0l)", "description": "", "price": 4.0, "is_available": true },
+      { "id": "drink-vio-still-0.5", "category_id": "cat-8", "name": "Vio Still Mineralwasser (0,5l)", "description": "inkl. Pfand", "price": 2.5, "is_available": true }
+    ]
+  }
+]

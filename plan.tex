@@ -1,0 +1,673 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{tcolorbox}
+\usepackage{fontawesome5}
+
+\geometry{margin=2.5cm}
+\hypersetup{colorlinks=true, linkcolor=red!70!black, urlcolor=red!70!black}
+
+% Farben
+\definecolor{brandred}{HTML}{E63946}
+\definecolor{brandorange}{HTML}{F4831F}
+\definecolor{branddark}{HTML}{1A1A1A}
+\definecolor{codebg}{HTML}{1E1E2E}
+\definecolor{codetext}{HTML}{CDD6F4}
+\definecolor{warningbg}{HTML}{FFF3CD}
+\definecolor{infobg}{HTML}{D1ECF1}
+\definecolor{successbg}{HTML}{D4EDDA}
+
+% Listings (Code-Blöcke)
+\lstset{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small\color{codetext},
+  keywordstyle=\color{brandorange},
+  commentstyle=\color{gray},
+  stringstyle=\color{green!60!white},
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{gray!40},
+  framerule=0.5pt,
+  aboveskip=8pt,
+  belowskip=8pt,
+  xleftmargin=8pt,
+  xrightmargin=8pt,
+}
+
+% Tcolorbox Styles
+\tcbuselibrary{skins,breakable}
+\newtcolorbox{infobox}[1][Info]{
+  colback=infobg!30, colframe=cyan!50!black,
+  fonttitle=\bfseries, title=#1, breakable
+}
+\newtcolorbox{warningbox}[1][Wichtig]{
+  colback=warningbg, colframe=orange!70!black,
+  fonttitle=\bfseries, title=\faExclamationTriangle~#1, breakable
+}
+\newtcolorbox{successbox}[1][Erfolgreich]{
+  colback=successbg, colframe=green!60!black,
+  fonttitle=\bfseries, title=\faCheckCircle~#1, breakable
+}
+\newtcolorbox{stepbox}[1]{
+  colback=branddark!5, colframe=brandred,
+  fonttitle=\bfseries\color{white},
+  coltitle=white, colbacktitle=brandred,
+  title=Schritt #1, breakable, arc=4pt
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textcolor{brandred}{\textbf{Ehso's Burger}} -- Online-Bestellsystem}
+\lhead{\leftmark}
+\rfoot{Seite \thepage}
+\lfoot{\today}
+
+\titleformat{\section}{\Large\bfseries\color{brandred}}{}{0em}{}[\vspace{-0.5em}\rule{\linewidth}{0.4pt}]
+\titleformat{\subsection}{\large\bfseries\color{branddark}}{}{0em}{}
+
+\begin{document}
+
+% ============================================================
+% TITELSEITE
+% ============================================================
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\Huge\bfseries\textcolor{brandred}{Ehso's Burger}\par}
+  \vspace{0.5cm}
+  {\huge Online-Bestellsystem\par}
+  \vspace{1cm}
+  {\large Vollständiger Implementierungs- \& Hosting-Guide\par}
+  \vspace{2cm}
+  \hrule
+  \vspace{0.5cm}
+  \begin{center}
+    \begin{tabular}{ll}
+      \textbf{Projekt:}       & Ehso's Burger -- Online-Bestellsystem \\
+      \textbf{Stack:}         & Next.js 16, Supabase, Stripe, PayPal \\
+      \textbf{Sprache:}       & TypeScript, Tailwind CSS \\
+      \textbf{Datum:}         & \today \\
+      \textbf{Budget:}        & ca. 45\,€/Monat \\
+    \end{tabular}
+  \end{center}
+  \vspace{0.5cm}
+  \hrule
+  \vfill
+  {\small Dieses Dokument beschreibt den gesamten Prozess der Implementierung und des Hostings eines Online-Bestellsystems für einen Burger-Laden.}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{Projektübersicht}
+% ============================================================
+
+Dieses Dokument beschreibt den kompletten Aufbau eines professionellen Online-Bestellsystems für Ehso's Burger. Das System besteht aus zwei Haupt-Interfaces:
+
+\begin{itemize}
+  \item \textbf{Kunden-Interface} (\texttt{/}): Menü anzeigen, Konto erstellen, Bestellen, Live-Tracking
+  \item \textbf{Restaurant-Dashboard} (\texttt{/dashboard}): Bestellungen verwalten, Menü bearbeiten, Statistiken
+\end{itemize}
+
+\subsection{Funktionsumfang}
+
+\begin{itemize}[leftmargin=*]
+  \item[\faCheck] Kundenregistrierung und -anmeldung (E-Mail/Passwort)
+  \item[\faCheck] Vollständige Speisekarte mit Kategorien, Bildern und Beschreibungen
+  \item[\faCheck] Warenkorb mit persistenter Speicherung
+  \item[\faCheck] Bestellmodus: Lieferung \& Abholung
+  \item[\faCheck] Online-Zahlung: Stripe (Kreditkarte) + PayPal
+  \item[\faCheck] Barzahlung bei Lieferung/Abholung
+  \item[\faCheck] Echtzeit-Bestellverfolgung (Supabase Realtime)
+  \item[\faCheck] Restaurant-Dashboard mit Live-Bestelleingang
+  \item[\faCheck] Statusverwaltung (ausstehend → bestätigt → in Zubereitung → unterwegs → geliefert)
+  \item[\faCheck] Menü-Verwaltung (Preise, Verfügbarkeit, Beschreibungen)
+  \item[\faCheck] Row-Level Security (RLS) für alle Datenbankzugriffe
+  \item[\faCheck] Automatisches Deployment über GitHub → Netlify
+\end{itemize}
+
+\newpage
+
+% ============================================================
+\section{Tech-Stack}
+% ============================================================
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{>{\bfseries}p{3cm} p{4cm} p{6cm}}
+\toprule
+Bereich & Technologie & Begründung \\
+\midrule
+Frontend + API & Next.js 16 (App Router) & Monorepo, SSR, API Routes, SEO \\
+Datenbank & Supabase (PostgreSQL) & Realtime, Auth, RLS, Storage \\
+Authentifizierung & Supabase Auth & E-Mail/Passwort, Session-Cookies \\
+Zahlungen & Stripe + PayPal SDK & EU-konforme Online-Zahlung \\
+Styling & Tailwind CSS & Utility-First, Mobile-First \\
+State Management & Zustand & Leichtgewichtig, Persistenz \\
+Hosting (Frontend) & Netlify & Git-Deployment, Edge-Functions, kostenlos \\
+Hosting (DB) & Supabase Cloud & Managed PostgreSQL, Realtime \\
+\bottomrule
+\end{tabular}
+\caption{Verwendeter Tech-Stack}
+\end{table}
+
+\subsection{Monatliche Kosten}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{>{\bfseries}p{4cm} p{3cm} p{5cm}}
+\toprule
+Service & Kosten/Monat & Enthält \\
+\midrule
+Netlify Free & \textbf{0\,€} & 100\,GB Bandwidth, 300 Build-Min/Monat \\
+Supabase Free & \textbf{0\,€} & 500\,MB DB, 1\,GB Storage, 50k MAU \\
+\textbf{Gesamt} & \textbf{0\,€} & Komplett kostenlos \\
+\bottomrule
+\end{tabular}
+\caption{Hosting-Kosten -- vollständig kostenlos mit Free Tiers}
+\end{table}
+
+\begin{infobox}[Upgrade bei Wachstum]
+Wenn der Laden wächst und mehr Traffic entsteht, können beide Services jederzeit auf kostenpflichtige Pläne upgegradet werden: Netlify Pro (ca.~19\,\$/Monat) und Supabase Pro (ca.~25\,\$/Monat).
+\end{infobox}
+
+\newpage
+
+% ============================================================
+\section{Datenbankschema}
+% ============================================================
+
+Das Schema liegt in \texttt{supabase/schema.sql} und muss einmalig in Supabase ausgeführt werden.
+
+\subsection{Tabellen-Übersicht}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{>{\ttfamily}p{4.5cm} p{8cm}}
+\toprule
+Tabelle & Beschreibung \\
+\midrule
+profiles & Kundenprofile (ID, E-Mail, Name, Telefon, Rolle) \\
+addresses & Lieferadressen pro Kunde \\
+menu\_categories & Menü-Kategorien (Burger, Beilagen, ...) \\
+menu\_items & Einzelne Menü-Artikel mit Preis und Bild \\
+orders & Bestellungen (Typ, Status, Zahlung, Summe) \\
+order\_items & Artikel-Positionen einer Bestellung \\
+order\_status\_history & Vollständiger Status-Verlauf (Audit-Trail) \\
+\bottomrule
+\end{tabular}
+\caption{Datenbankstruktur}
+\end{table}
+
+\subsection{Bestellstatus-Flow}
+
+\begin{center}
+\texttt{pending} $\rightarrow$ \texttt{confirmed} $\rightarrow$ \texttt{preparing} $\rightarrow$ \texttt{ready}\\[4pt]
+Lieferung: \texttt{ready} $\rightarrow$ \texttt{out\_for\_delivery} $\rightarrow$ \texttt{delivered}\\
+Abholung: \texttt{ready} $\rightarrow$ \texttt{ready\_for\_pickup} $\rightarrow$ \texttt{picked\_up}
+\end{center}
+
+\newpage
+
+% ============================================================
+\section{Projektstruktur}
+% ============================================================
+
+\begin{lstlisting}[language=bash, title={Verzeichnisstruktur des Projekts}]
+ehsos-burger/
+├── src/
+│   ├── app/
+│   │   ├── (customer)/         # Kunden-Interface (mit Navbar)
+│   │   │   ├── page.tsx        # Startseite / Menü
+│   │   │   ├── warenkorb/      # Warenkorb
+│   │   │   ├── checkout/       # Kasse (Adresse, Zahlung)
+│   │   │   ├── tracking/[id]/  # Live-Bestellverfolgung
+│   │   │   └── bestellung/     # Bestellhistorie
+│   │   ├── login/              # Anmeldeseite
+│   │   ├── registrieren/       # Registrierungsseite
+│   │   ├── dashboard/          # Restaurant-Dashboard
+│   │   │   ├── page.tsx        # Übersicht / Statistiken
+│   │   │   ├── bestellungen/   # Bestellverwaltung (Realtime)
+│   │   │   └── menue/          # Menü-Verwaltung
+│   │   └── api/
+│   │       ├── checkout/
+│   │       │   ├── stripe/     # Stripe Checkout Session
+│   │       │   └── paypal/     # PayPal Order + Capture
+│   │       ├── webhooks/
+│   │       │   └── stripe/     # Stripe Webhook Handler
+│   │       └── auth/signout/   # Abmelde-Endpoint
+│   ├── components/
+│   │   ├── Navbar.tsx          # Navigationsleiste
+│   │   ├── MenuItemCard.tsx    # Menü-Artikel mit Warenkorb
+│   │   └── OrderStatusBadge.tsx # Status-Anzeige
+│   ├── lib/
+│   │   ├── supabase/
+│   │   │   ├── client.ts       # Browser-Client
+│   │   │   └── server.ts       # Server-Client + Admin
+│   │   ├── stripe.ts           # Stripe-Instanz
+│   │   └── utils.ts            # Hilfsfunktionen
+│   ├── store/
+│   │   └── cart.ts             # Zustand Warenkorb-Store
+│   ├── types/
+│   │   └── index.ts            # TypeScript-Typen
+│   └── middleware.ts           # Route-Schutz
+├── supabase/
+│   └── schema.sql              # Vollständiges DB-Schema
+├── .env.local                  # Umgebungsvariablen (NICHT committen!)
+├── next.config.ts
+├── tailwind.config.ts
+└── package.json
+\end{lstlisting}
+
+\newpage
+
+% ============================================================
+\section{Schritt-für-Schritt: Setup und Deployment}
+% ============================================================
+
+\begin{warningbox}[Voraussetzungen]
+Stelle sicher, dass du folgendes installiert hast:
+\begin{itemize}
+  \item Node.js 20+ (\href{https://nodejs.org}{nodejs.org})
+  \item Git (\href{https://git-scm.com}{git-scm.com})
+  \item Ein GitHub-Konto (\href{https://github.com}{github.com})
+\end{itemize}
+\end{warningbox}
+
+\vspace{0.5cm}
+
+\begin{stepbox}{1 -- Supabase-Projekt erstellen}
+\begin{enumerate}
+  \item Gehe zu \href{https://supabase.com}{supabase.com} und erstelle ein kostenloses Konto.
+  \item Klicke auf \textbf{New Project} und gib folgendes ein:
+    \begin{itemize}
+      \item \textbf{Project Name}: \texttt{ehsos-burger}
+      \item \textbf{Database Password}: Wähle ein starkes Passwort (speichere es!)
+      \item \textbf{Region}: \textit{West EU (Frankfurt)} für beste Performance
+    \end{itemize}
+  \item Warte bis das Projekt initialisiert ist (ca. 1-2 Minuten).
+  \item Gehe zu \textbf{Project Settings → API} und notiere:
+    \begin{itemize}
+      \item \texttt{Project URL} → \texttt{NEXT\_PUBLIC\_SUPABASE\_URL}
+      \item \texttt{anon public} Key → \texttt{NEXT\_PUBLIC\_SUPABASE\_ANON\_KEY}
+      \item \texttt{service\_role} Key → \texttt{SUPABASE\_SERVICE\_ROLE\_KEY}
+    \end{itemize}
+\end{enumerate}
+\end{stepbox}
+
+\vspace{0.5cm}
+
+\begin{stepbox}{2 -- Datenbankschema einrichten}
+\begin{enumerate}
+  \item Im Supabase-Dashboard: Klicke auf \textbf{SQL Editor} (linke Sidebar).
+  \item Klicke auf \textbf{New query}.
+  \item Öffne die Datei \texttt{supabase/schema.sql} aus dem Projektordner.
+  \item Kopiere den gesamten Inhalt in den SQL-Editor.
+  \item Klicke auf \textbf{Run} (oder \texttt{Strg+Enter}).
+  \item Überprüfe unter \textbf{Table Editor}, dass alle Tabellen erstellt wurden.
+\end{enumerate}
+
+\begin{infobox}[Realtime aktivieren]
+Gehe zu \textbf{Database → Replication} und stelle sicher, dass \texttt{public.orders} und \texttt{public.order\_status\_history} aktiviert sind. Dies ist nötig für das Live-Tracking.
+\end{infobox}
+\end{stepbox}
+
+\vspace{0.5cm}
+
+\begin{stepbox}{3 -- Stripe einrichten}
+\begin{enumerate}
+  \item Erstelle ein Konto auf \href{https://stripe.com}{stripe.com}.
+  \item Gehe zu \textbf{Developers → API Keys} und notiere:
+    \begin{itemize}
+      \item \texttt{Publishable key} → \texttt{NEXT\_PUBLIC\_STRIPE\_PUBLISHABLE\_KEY}
+      \item \texttt{Secret key} → \texttt{STRIPE\_SECRET\_KEY}
+    \end{itemize}
+  \item Für lokale Entwicklung: Installiere die Stripe CLI:
+\begin{lstlisting}[language=bash]
+# Windows (PowerShell als Admin)
+winget install Stripe.StripeCLI
+# Webhook lokal weiterleiten
+stripe listen --forward-to localhost:3000/api/webhooks/stripe
+\end{lstlisting}
+  \item Der Befehl gibt einen \texttt{whsec\_...} Key aus → \texttt{STRIPE\_WEBHOOK\_SECRET}
+  \item Für Produktion: Im Stripe Dashboard unter \textbf{Webhooks → Add endpoint}:
+    \begin{itemize}
+      \item URL: \texttt{https://deine-domain.netlify.app/api/webhooks/stripe}
+      \item Events: \texttt{checkout.session.completed}, \texttt{checkout.session.expired}
+    \end{itemize}
+\end{enumerate}
+\end{stepbox}
+
+\vspace{0.5cm}
+
+\begin{stepbox}{4 -- PayPal Developer App erstellen}
+\begin{enumerate}
+  \item Gehe zu \href{https://developer.paypal.com}{developer.paypal.com} und melde dich an.
+  \item Klicke auf \textbf{Apps \& Credentials → Create App}.
+  \item App-Typ: \textbf{Merchant}
+  \item Nach der Erstellung notiere:
+    \begin{itemize}
+      \item \texttt{Client ID} → \texttt{NEXT\_PUBLIC\_PAYPAL\_CLIENT\_ID}
+      \item \texttt{Secret} → \texttt{PAYPAL\_CLIENT\_SECRET}
+    \end{itemize}
+  \item Für Tests: \texttt{PAYPAL\_MODE=sandbox}
+  \item Für Produktion: \texttt{PAYPAL\_MODE=live}
+\end{enumerate}
+\end{stepbox}
+
+\vspace{0.5cm}
+
+\begin{stepbox}{5 -- GitHub Repository erstellen}
+\begin{enumerate}
+  \item Gehe zu \href{https://github.com/new}{github.com/new} und erstelle ein neues Repository:
+    \begin{itemize}
+      \item Name: \texttt{ehsos-burger}
+      \item Visibility: \textbf{Private} (empfohlen)
+    \end{itemize}
+  \item Initialisiere Git im Projektordner und pushe den Code:
+\begin{lstlisting}[language=bash]
+cd "c:\Users\joaon\OneDrive\Desktop\Ehso's Burger - Online bestellungs service"
+git init
+git add .
+git commit -m "Initial commit: Ehso's Burger Online-Bestellsystem"
+git remote add origin https://github.com/DEIN-USERNAME/ehsos-burger.git
+git push -u origin main
+\end{lstlisting}
+\end{enumerate}
+
+\begin{warningbox}[Wichtig: .env.local nicht committen]
+Die Datei \texttt{.env.local} ist in \texttt{.gitignore} aufgeführt und wird NICHT nach GitHub hochgeladen. Deine API-Keys bleiben so sicher.
+\end{warningbox}
+\end{stepbox}
+
+\vspace{0.5cm}
+
+\begin{stepbox}{6 -- Netlify Deployment (kostenlos)}
+\begin{enumerate}
+  \item Gehe zu \href{https://netlify.com}{netlify.com} und erstelle ein \textbf{kostenloses} Konto.
+  \item Klicke auf \textbf{Add new site → Import an existing project}.
+  \item Wähle \textbf{GitHub} und das \texttt{ehsos-burger} Repository.
+  \item Build-Einstellungen werden automatisch erkannt (\texttt{netlify.toml} ist bereits im Projekt):
+    \begin{itemize}
+      \item \textbf{Build command}: \texttt{npm run build}
+      \item \textbf{Publish directory}: \texttt{.next}
+    \end{itemize}
+  \item Unter \textbf{Site configuration → Environment variables} trage alle Keys ein:
+\begin{lstlisting}[language=bash]
+NEXT_PUBLIC_SUPABASE_URL           = https://xxxxx.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY      = eyJh...
+SUPABASE_SERVICE_ROLE_KEY          = eyJh...
+NEXTAUTH_URL                       = https://deine-app.netlify.app
+NEXTAUTH_SECRET                    = (siehe unten)
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY = pk_live_...
+STRIPE_SECRET_KEY                  = sk_live_...
+STRIPE_WEBHOOK_SECRET              = whsec_...
+NEXT_PUBLIC_PAYPAL_CLIENT_ID       = ...
+PAYPAL_CLIENT_SECRET               = ...
+PAYPAL_MODE                        = live
+RESTAURANT_ADMIN_EMAIL             = admin@ehsosburger.de
+\end{lstlisting}
+  \item Klicke auf \textbf{Deploy site}.
+  \item Netlify baut das Projekt automatisch. Bei jedem \texttt{git push} wird automatisch neu deployed.
+\end{enumerate}
+
+\begin{infobox}[NEXTAUTH\_SECRET generieren]
+In der PowerShell:
+\begin{lstlisting}[language=bash]
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+\end{lstlisting}
+\end{infobox}
+
+\begin{successbox}[Free Tier -- Was du bekommst]
+\begin{itemize}
+  \item \textbf{Netlify Free}: 100\,GB Bandbreite/Monat, 300 Build-Minuten/Monat, HTTPS automatisch
+  \item \textbf{Supabase Free}: 500\,MB Datenbank, 1\,GB Storage, 50.000 aktive Nutzer/Monat
+  \item \textbf{Realtime}: Im Free Tier enthalten (200 gleichzeitige Verbindungen)
+\end{itemize}
+\end{successbox}
+\end{stepbox}
+
+\vspace{0.5cm}
+
+\begin{stepbox}{7 -- Custom Domain einrichten (optional)}
+\begin{enumerate}
+  \item Domain kaufen (z.\,B. \texttt{ehsosburger.de}) bei:
+    \begin{itemize}
+      \item \href{https://www.namecheap.com}{Namecheap} (ca. 10--15\,€/Jahr)
+      \item \href{https://www.ionos.de}{IONOS} (deutscher Anbieter)
+    \end{itemize}
+  \item Im Netlify Dashboard: \textbf{Domain management → Add a domain}.
+  \item Trage die Domain ein und folge den DNS-Anweisungen (CNAME auf Netlify).
+  \item HTTPS wird von Netlify automatisch eingerichtet (Let's Encrypt -- kostenlos).
+  \item Aktualisiere \texttt{NEXTAUTH\_URL} auf deine neue Domain.
+  \item Aktualisiere die Stripe-Webhook-URL auf die neue Domain.
+\end{enumerate}
+\end{stepbox}
+
+\vspace{0.5cm}
+
+\begin{stepbox}{8 -- Restaurant-Admin-Konto erstellen}
+\begin{enumerate}
+  \item Gehe nach dem Deployment zu \texttt{/registrieren} auf deiner Website.
+  \item Erstelle ein Konto mit der E-Mail aus \texttt{RESTAURANT\_ADMIN\_EMAIL}.
+  \item Gehe im Supabase Dashboard zu \textbf{Table Editor → profiles}.
+  \item Finde dein Konto und ändere das Feld \texttt{role} von \texttt{customer} auf \texttt{restaurant}.
+  \item Ab jetzt hast du Zugriff auf \texttt{/dashboard}.
+\end{enumerate}
+
+\begin{infobox}[Alternativ: SQL-Befehl]
+\begin{lstlisting}[language=SQL]
+UPDATE public.profiles
+SET role = 'restaurant'
+WHERE email = 'admin@ehsosburger.de';
+\end{lstlisting}
+\end{infobox}
+\end{stepbox}
+
+\newpage
+
+% ============================================================
+\section{Lokale Entwicklung}
+% ============================================================
+
+\begin{stepbox}{Lokales Setup}
+\begin{enumerate}
+  \item \textbf{Dependencies installieren} (einmalig):
+\begin{lstlisting}[language=bash]
+cd "c:\Users\joaon\OneDrive\Desktop\Ehso's Burger - Online bestellungs service"
+npm install
+\end{lstlisting}
+
+  \item \textbf{.env.local befüllen} mit den Supabase-Keys (Schritt 1).
+
+  \item \textbf{Stripe-Webhook lokal starten} (in einem separaten Terminal):
+\begin{lstlisting}[language=bash]
+stripe listen --forward-to localhost:3000/api/webhooks/stripe
+\end{lstlisting}
+
+  \item \textbf{Entwicklungsserver starten}:
+\begin{lstlisting}[language=bash]
+npm run dev
+\end{lstlisting}
+
+  \item Die App ist unter \href{http://localhost:3000}{http://localhost:3000} erreichbar.
+  \item Das Restaurant-Dashboard: \href{http://localhost:3000/dashboard}{http://localhost:3000/dashboard}
+\end{enumerate}
+\end{stepbox}
+
+\newpage
+
+% ============================================================
+\section{Design \& Ästhetik}
+% ============================================================
+
+\subsection{Farbpalette}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{>{\ttfamily}p{4cm} p{3cm} p{5cm}}
+\toprule
+Variable & Hex-Code & Verwendung \\
+\midrule
+brand-red & \#E63946 & CTAs, Aktive Zustände, Akzente \\
+brand-orange & \#F4831F & Preise, Sekundäre CTAs \\
+brand-dark & \#1A1A1A & Karten-Hintergrund \\
+brand-darker & \#111111 & Seiten-Hintergrund \\
+brand-gray & \#2A2A2A & Eingabefelder, Sekundär-Buttons \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Design-Prinzipien}
+
+\begin{itemize}
+  \item \textbf{Dark Mode First}: Dunkler Hintergrund (\texttt{\#111111}) mit hellen Texten für einen premium, modernen Look
+  \item \textbf{Mobile-First Responsive}: Alle Layouts mit Tailwind-Breakpoints (\texttt{sm:}, \texttt{md:}, \texttt{lg:})
+  \item \textbf{Konsistente Abstände}: Durchgehend \texttt{rounded-xl} (12px) für Karten und \texttt{rounded-lg} (8px) für Buttons
+  \item \textbf{Feedback-Animationen}: \texttt{active:scale-95} auf allen Buttons für physisches Feedback
+  \item \textbf{Realtime-Indikatoren}: Pulsierende Animationen für neue Bestellungen im Dashboard
+\end{itemize}
+
+\subsection{Tailwind CSS Klassen-System}
+
+Wiederverwendbare Klassen sind in \texttt{src/app/globals.css} definiert:
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{>{\ttfamily}p{4cm} p{8cm}}
+\toprule
+Klasse & Beschreibung \\
+\midrule
+.btn-primary & Roter Haupt-Button (für Bestellungen, CTAs) \\
+.btn-secondary & Grauer Sekundär-Button \\
+.btn-orange & Oranger Button (Warenkorb-Aktionen) \\
+.card & Dunkle Karte mit Border \\
+.input & Einheitliches Eingabefeld \\
+.badge & Kleines Label/Tag \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+
+% ============================================================
+\section{Sicherheit}
+% ============================================================
+
+\subsection{Row-Level Security (RLS)}
+
+Alle Tabellen in Supabase haben RLS aktiviert. Das bedeutet:
+\begin{itemize}
+  \item Kunden können \textbf{nur ihre eigenen} Bestellungen, Adressen und Profildaten lesen/ändern
+  \item Das Restaurant (Rolle: \texttt{restaurant}) kann \textbf{alle} Bestellungen lesen und Status-Updates durchführen
+  \item Das Menü ist \textbf{öffentlich lesbar}, kann aber nur vom Restaurant geändert werden
+  \item Kein direkter Datenbankzugriff von Unbefugten möglich
+\end{itemize}
+
+\subsection{Wichtige Sicherheitsregeln}
+
+\begin{warningbox}[Nie in Produktion]
+\begin{itemize}
+  \item \texttt{SUPABASE\_SERVICE\_ROLE\_KEY} niemals an den Browser übermitteln
+  \item \texttt{.env.local} nicht auf GitHub committen (ist in \texttt{.gitignore})
+  \item Stripe Webhook-Secret immer validieren (\texttt{stripe.webhooks.constructEvent})
+  \item PayPal-Zahlungen immer serverseitig capturen (nie client-seitig)
+\end{itemize}
+\end{warningbox}
+
+\subsection{OWASP-Maßnahmen}
+
+\begin{itemize}
+  \item \textbf{Injection}: Supabase SDK verwendet parametrisierte Queries
+  \item \textbf{Auth}: Supabase Auth mit sicheren JWT-Sessions
+  \item \textbf{CSRF}: Next.js App Router mit Server Actions schützt gegen CSRF
+  \item \textbf{Sensitive Data}: API-Keys in Umgebungsvariablen, nicht im Code
+  \item \textbf{Rate Limiting}: Netlify Edge Network, Supabase API Rate Limits
+\end{itemize}
+
+\newpage
+
+% ============================================================
+\section{Testen}
+% ============================================================
+
+\subsection{Manuelle Tests (Checkliste)}
+
+\begin{enumerate}
+  \item[$\square$] Registrierung als Kunde (\texttt{/registrieren})
+  \item[$\square$] Anmeldung als Kunde (\texttt{/login})
+  \item[$\square$] Menü-Artikel zum Warenkorb hinzufügen
+  \item[$\square$] Menge im Warenkorb ändern
+  \item[$\square$] Lieferadresse hinzufügen im Checkout
+  \item[$\square$] Testbestellung mit Stripe (Karte: \texttt{4242 4242 4242 4242})
+  \item[$\square$] Testbestellung mit PayPal (Sandbox-Account)
+  \item[$\square$] Barzahlungs-Bestellung aufgeben
+  \item[$\square$] Im Restaurant-Dashboard Bestellung sehen (live)
+  \item[$\square$] Status auf ``In Zubereitung'' setzen
+  \item[$\square$] Auf Kunden-Tracking-Seite prüfen: Status aktualisiert sich in Echtzeit
+  \item[$\square$] Auf Mobilgerät testen (Chrome DevTools oder echtes Gerät)
+  \item[$\square$] Menü-Artikel im Dashboard deaktivieren und auf Startseite prüfen
+\end{enumerate}
+
+\subsection{Stripe Test-Kreditkarten}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{>{\ttfamily}p{5cm} p{4cm} p{4cm}}
+\toprule
+Kartennummer & Ergebnis & Beschreibung \\
+\midrule
+4242 4242 4242 4242 & Erfolgreich & Normale erfolgreiche Zahlung \\
+4000 0000 0000 0002 & Abgelehnt & Karte abgelehnt \\
+4000 0025 0000 3155 & 3D Secure & Authentifizierung erforderlich \\
+\bottomrule
+\end{tabular}
+\caption{Stripe Test-Karten (Ablaufdatum: beliebig zukünftig, CVC: beliebig)}
+\end{table}
+
+\newpage
+
+% ============================================================
+\section{Wartung \& Weiterentwicklung}
+% ============================================================
+
+\subsection{Häufige Aufgaben}
+
+\begin{itemize}
+  \item \textbf{Menü-Preis ändern}: Restaurant-Dashboard → ``Menü verwalten'' → Stift-Icon → Preis eingeben → Speichern
+  \item \textbf{Artikel deaktivieren} (ausverkauft): Dashboard → Auge-Icon klicken
+  \item \textbf{Code-Änderungen deployen}: \texttt{git push} → Netlify deployed automatisch
+  \item \textbf{Datenbank-Backup}: Supabase Dashboard → Database → Backups (täglich automatisch im Pro-Plan)
+\end{itemize}
+
+\subsection{Mögliche Erweiterungen}
+
+\begin{itemize}
+  \item \textbf{E-Mail-Benachrichtigungen}: Resend.com (3.000 kostenlose Mails/Monat)
+  \item \textbf{Push-Benachrichtigungen}: Web Push API für Bestellstatus-Updates
+  \item \textbf{Treuepunkte-System}: Punkte pro Bestellung sammeln
+  \item \textbf{Gutschein-Codes}: Stripe Coupons oder eigene Logik
+  \item \textbf{Analytics}: Netlify Analytics (kostenpflichtig) oder Google Analytics (kostenlos)
+  \item \textbf{Google Maps Integration}: Lieferradius und Adress-Autovervollständigung
+\end{itemize}
+
+\vfill
+\begin{center}
+\rule{0.5\linewidth}{0.4pt}\\[6pt]
+{\small Erstellt am \today\ | Ehso's Burger Online-Bestellsystem}\\[2pt]
+{\small Technologie: Next.js 16 \cdot Supabase \cdot Stripe \cdot PayPal \cdot Netlify (kostenlos)}
+\end{center}
+
+\end{document}
