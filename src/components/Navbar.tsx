@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { ShoppingCart, User, LogOut, LayoutDashboard } from 'lucide-react'
 import { useCartStore } from '@/store/cart'
 import { createClient } from '@/lib/supabase/client'
@@ -13,15 +14,15 @@ export default function Navbar() {
   const router = useRouter()
   const [user, setUser] = useState<SupabaseUser | null>(null)
   const [role, setRole] = useState<string | null>(null)
-  const [isDemo, setIsDemo] = useState(false)
+  const [isTestUser, setIsTestUser] = useState(false)
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
     setMounted(true)
-    const demo = localStorage.getItem('ehsos-demo') === 'true'
-    setIsDemo(demo)
-    // Skip Supabase auth check entirely in demo mode or when not configured
-    if (demo) return
+    if (localStorage.getItem('ehsos-test-user') === 'true') {
+      setIsTestUser(true)
+      return
+    }
     const supabase = createClient()
     supabase.auth.getUser().then(({ data }) => {
       setUser(data.user)
@@ -41,6 +42,12 @@ export default function Navbar() {
   }, [])
 
   const handleLogout = async () => {
+    if (isTestUser) {
+      localStorage.removeItem('ehsos-test-user')
+      setIsTestUser(false)
+      router.push('/login')
+      return
+    }
     const supabase = createClient()
     await supabase.auth.signOut()
     router.push('/login')
@@ -49,26 +56,17 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-zinc-800 bg-brand-darker/95 backdrop-blur-sm">
-      {isDemo && (
-        <div className="bg-brand-primary/10 border-b border-brand-primary/20 text-brand-primary text-xs text-center py-1.5 font-medium">
-          🎭 Demo-Modus aktiv –{' '}
-          <button
-            onClick={() => { localStorage.removeItem('ehsos-demo'); setIsDemo(false) }}
-            className="underline hover:no-underline"
-          >
-            beenden
-          </button>
-        </div>
-      )}
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-3">
-          <span className="logo text-white">
-            EHSO'S
-          </span>
-          <span className="logo-accent logo">
-            BURGER
-          </span>
+        <Link href="/" className="flex items-center">
+          <Image
+            src="/images/sonstiges/logo.png"
+            alt="Ehso's Burger"
+            width={52}
+            height={52}
+            className="rounded-full"
+            priority
+          />
         </Link>
 
         {/* Nav-Links */}
@@ -93,17 +91,19 @@ export default function Navbar() {
             </Link>
           )}
 
-          {user && (
+          {(user || isTestUser) && (
             <Link
               href="/profil"
               className="flex items-center gap-1.5 text-sm text-zinc-400 hover:text-white transition-colors"
             >
-              <User size={16} />
+              <span className="w-8 h-8 rounded-full bg-zinc-800 hover:bg-zinc-700 flex items-center justify-center transition-colors shrink-0">
+                <User size={15} />
+              </span>
               <span className="hidden sm:inline">Profil</span>
             </Link>
           )}
 
-          {user ? (
+          {(user || isTestUser) ? (
             <button
               onClick={handleLogout}
               className="flex items-center gap-1.5 text-sm text-zinc-400 hover:text-brand-primary transition-colors"

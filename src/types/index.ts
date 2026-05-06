@@ -113,3 +113,15 @@ export const DELIVERY_FEE = 2.99
 export const FREE_DELIVERY_THRESHOLD = 25.0
 export const MIN_ORDER_VALUE = 8.0
 export const MENU_DISCOUNT = 0.15
+
+// ----------------------------------------------------------------
+// Treue-Programm – Konfigurationsvariablen (X, Y, Z)
+// ----------------------------------------------------------------
+/** X: Anzahl qualifizierender Bestellungen bis zum nächsten Rabatt */
+export const LOYALTY_REQUIRED_ORDERS = 10
+/** Y: Mindestbestellwert (€) damit eine Bestellung zählt */
+export const LOYALTY_MIN_ORDER_VALUE = 10.0
+/** Z: Rabattwert */
+export const LOYALTY_DISCOUNT = 10
+/** Rabatttyp: 'percent' = Z %, 'euro' = Z € */
+export const LOYALTY_DISCOUNT_TYPE: 'percent' | 'euro' = 'percent'
